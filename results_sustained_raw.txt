@@ -1,0 +1,64 @@
+consciousness-waves-membrane v0.2.0 (sustained-jump eureka) — toy simulation of geometry, NOT consciousness.
+Frozen prereg: PREREG_SUSTAINED.md (2026-12-08). Seeds {7, 21, 42}. 500 ticks per edge count.
+
+--- seed 7 ---
+  exp5r zip/on done
+  exp5r zip/off done
+  exp5r random/on done
+  exp5h (S,G) done
+  exp5h (S,P) done
+  exp5h (F,P) done
+  exp5h (F,G) done
+  exp5h (S,P,OFF) done
+  exp5h (S,P,RAND) done
+--- seed 21 ---
+  exp5r zip/on done
+  exp5r zip/off done
+  exp5r random/on done
+  exp5h (S,G) done
+  exp5h (S,P) done
+  exp5h (F,P) done
+  exp5h (F,G) done
+  exp5h (S,P,OFF) done
+  exp5h (S,P,RAND) done
+--- seed 42 ---
+  exp5r zip/on done
+  exp5r zip/off done
+  exp5r random/on done
+  exp5h (S,G) done
+  exp5h (S,P) done
+  exp5h (F,P) done
+  exp5h (F,G) done
+  exp5h (S,P,OFF) done
+  exp5h (S,P,RAND) done
+
+========================================================================
+SUSTAINED VERDICTS (frozen bars in PREREG_SUSTAINED.md)
+========================================================================
+S-R1: FAIL
+  sustained count, frame ON zip (median of 3 seeds): L2(M=24)=0, L3(M=96)=0 (bar >=1 each); L1(M=4)=0 (reported only; a sustained jump is impossible there by construction)
+S-R2: PASS
+  sustained count, frame OFF zip (median): L2=0, L3=0 (bar =0 each)
+S-R3: PASS
+  sustained count, frame ON random order (median): L2=0, L3=0 (bar =0 each)
+S-R4: FAIL
+  genuine merge (rings, frame ON zip): 0/3 seeds with a genuine sustained jump (bar >=2); seeds with any sustained jump: 1/3; fewer than 2 seeds have any sustained jump — no merge to check
+S-H0: FAIL
+  global-frame saturation (S,G): median sustained count L2=0, L3=0 (bar =0 each); median max |dQ| L2=0.1394, L3=0.1420 (bar <0.10 each)
+S-H1: FAIL
+  sustained count, (S,P) (median): L2=0, L3=0 (bar >=1 each)
+S-H2: PASS
+  sustained count, (S,P,OFF) (median): L2=0, L3=0 (bar =0 each)
+S-H3: FAIL
+  sustained count, (S,P,RAND) (median): L2=1, L3=0 (bar =0 each)
+S-H4: FAIL
+  genuine merge (honeycomb, S,P): 0/3 seeds with a genuine sustained jump (bar >=2); seeds with any sustained jump: 1/3; fewer than 2 seeds have any sustained jump — no merge to check
+S-H5: NOT TESTABLE
+  NOT TESTABLE: only 0/3 seeds have a sustained jump at BOTH L2 and L3 under (S,G) (bar: >=2 needed); the v0.1.0 outcome (no events under the global frame) replicates
+S-H6: FAIL
+  synchronization (S,P): 0/3 seeds synchronized (bar >=2); seeds with jumps at both levels: 0/3; no synchronized seeds
+
+3/10 testable claims PASS (1 not testable).
+  diagnostics (no claim): (F,P) median sustained count L2=0, L3=0; (F,G) median sustained count L2=0, L3=0; (F,G) median max |dQ| L2=0.1319, L3=0.1361; (F,P) median max |dQ| L2=0.2165, L3=0.1281
+END
+data also written to results_sustained_data.json
