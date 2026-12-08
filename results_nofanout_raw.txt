@@ -1,0 +1,90 @@
+consciousness-waves-membrane v0.3.0 (superposition without the pre-locking fan-out) — toy simulation of geometry, NOT consciousness.
+Frozen prereg: PREREG_NOFANOUT.md (2026-12-08). Seeds {7, 21, 42}. 500 ticks per stage.
+
+--- seed 7 ---
+  exp6h (S2,P) done
+  exp6h (S2,G) done
+  exp6h (F,P) done
+  exp6h (F,G) done
+  exp6h (S2,P,OFF) done
+  exp6h (S2,P,RAND) done
+--- seed 21 ---
+  exp6h (S2,P) done
+  exp6h (S2,G) done
+  exp6h (F,P) done
+  exp6h (F,G) done
+  exp6h (S2,P,OFF) done
+  exp6h (S2,P,RAND) done
+--- seed 42 ---
+  exp6h (S2,P) done
+  exp6h (S2,G) done
+  exp6h (F,P) done
+  exp6h (F,G) done
+  exp6h (S2,P,OFF) done
+  exp6h (S2,P,RAND) done
+
+========================================================================
+NO-FANOUT VERDICTS (frozen bars in PREREG_NOFANOUT.md)
+========================================================================
+N-H0: FAIL
+  global-frame saturation (S2,G): median sustained count L2=0, L3=0 (bar =0 each); median max |dQ| L2=0.1337, L3=0.1408 (bar <0.10 each)
+N-H1: FAIL
+  sustained count, (S2,P) (median): L2=0, L3=0 (bar >=1 each)
+N-H2: FAIL
+  sustained count, (S2,P,OFF) (median): L2=0, L3=1 (bar =0 each)
+N-H3: FAIL
+  sustained count, (S2,P,RAND) (median): L2=1, L3=0 (bar =0 each)
+N-H4: FAIL
+  genuine merge (superposition-no-fanout, S2,P): 1/3 seeds with a genuine sustained jump (bar >=2); seeds with any sustained jump: 1/3; seed#1 L2 k=5: PLV 0.508 -> 0.847; fewer than 2 seeds have any sustained jump — no merge to check
+N-H5: NOT TESTABLE
+  NOT TESTABLE: only 0/3 seeds have a sustained jump at BOTH L2 and L3 under (S2,G) (bar: >=2 needed)
+N-H6: FAIL
+  synchronization (S2,P): 0/3 seeds synchronized (bar >=2); seeds with jumps at both levels: 0/3; no synchronized seeds
+N-H7: PASS
+  fixed control replicates (F,P): 1/3 seeds with a genuine sustained jump (bar >=1; v0.2.0 showed exactly 1: seed 21, L3, k=5); seeds with any sustained jump: 1/3; seed#1 L3 k=5: PLV 0.287 -> 0.847
+N-H8: FAIL
+  later-or-equal: median first-genuine-jump stage (S2,P)=5 (seeds [(1, 5)]) vs (F,P)=5 (seeds [(1, 5)]) (bar: S2,P strictly earlier)
+N-L1: FAIL
+  two-stage merge (S2,P): 0/3 seeds have at least one level with locking stage >= 3 stages before its first sustained jump (bar >=2); fewer than 2 seeds have both a locking stage and a jump at any level
+
+1/9 testable claims PASS (1 not testable).
+diagnostics (no claim): (F,G) median sustained count L2=0, L3=0; (F,G) median max |dQ| L2=0.1319, L3=0.1361
+locking/jump classification (seed, cell, level, L*, k*, class):
+  ('S2', 'P') seed#0 L2: L*=8, k*=None, locking only
+  ('S2', 'P') seed#0 L3: L*=8, k*=None, locking only
+  ('S2', 'P') seed#1 L2: L*=5, k*=5, coincident
+  ('S2', 'P') seed#1 L3: L*=5, k*=None, locking only
+  ('S2', 'P') seed#2 L2: L*=6, k*=None, locking only
+  ('S2', 'P') seed#2 L3: L*=6, k*=None, locking only
+  ('S2', 'G') seed#0 L2: L*=0, k*=None, locking only
+  ('S2', 'G') seed#0 L3: L*=0, k*=None, locking only
+  ('S2', 'G') seed#1 L2: L*=0, k*=None, locking only
+  ('S2', 'G') seed#1 L3: L*=0, k*=None, locking only
+  ('S2', 'G') seed#2 L2: L*=0, k*=None, locking only
+  ('S2', 'G') seed#2 L3: L*=0, k*=None, locking only
+  ('F', 'P') seed#0 L2: L*=8, k*=None, locking only
+  ('F', 'P') seed#0 L3: L*=8, k*=None, locking only
+  ('F', 'P') seed#1 L2: L*=5, k*=None, locking only
+  ('F', 'P') seed#1 L3: L*=5, k*=5, coincident
+  ('F', 'P') seed#2 L2: L*=6, k*=None, locking only
+  ('F', 'P') seed#2 L3: L*=6, k*=None, locking only
+  ('F', 'G') seed#0 L2: L*=0, k*=None, locking only
+  ('F', 'G') seed#0 L3: L*=0, k*=None, locking only
+  ('F', 'G') seed#1 L2: L*=0, k*=None, locking only
+  ('F', 'G') seed#1 L3: L*=0, k*=None, locking only
+  ('F', 'G') seed#2 L2: L*=0, k*=None, locking only
+  ('F', 'G') seed#2 L3: L*=0, k*=None, locking only
+  ('S2', 'P-OFF') seed#0 L2: L*=9, k*=None, locking only
+  ('S2', 'P-OFF') seed#0 L3: L*=9, k*=None, locking only
+  ('S2', 'P-OFF') seed#1 L2: L*=11, k*=None, locking only
+  ('S2', 'P-OFF') seed#1 L3: L*=11, k*=17, locking first
+  ('S2', 'P-OFF') seed#2 L2: L*=16, k*=None, locking only
+  ('S2', 'P-OFF') seed#2 L3: L*=16, k*=19, locking first
+  ('S2', 'P-RAND') seed#0 L2: L*=8, k*=None, locking only
+  ('S2', 'P-RAND') seed#0 L3: L*=8, k*=None, locking only
+  ('S2', 'P-RAND') seed#1 L2: L*=5, k*=5, coincident
+  ('S2', 'P-RAND') seed#1 L3: L*=5, k*=None, locking only
+  ('S2', 'P-RAND') seed#2 L2: L*=6, k*=6, coincident
+  ('S2', 'P-RAND') seed#2 L3: L*=6, k*=None, locking only
+END
+data also written to results_nofanout_data.json

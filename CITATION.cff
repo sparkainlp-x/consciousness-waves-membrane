@@ -6,7 +6,7 @@ authors:
     orcid: https://orcid.org/0009-0000-9778-5374
     affiliation: Spark AI NLP
 title: "Consciousness Waves Membrane"
-version: 0.2.0
+version: 0.4.0
 date-released: 2026-12-08
 license: AGPL-3.0-only
 abstract: >-
@@ -18,8 +18,27 @@ abstract: >-
   events, and the awareness factor A. v0.2.0 retests the eureka
   with a sharper definition — a SUSTAINED jump (dQ >= 0.10 at one
   edge AND the Q level stays >= 0.10 above its pre-jump mean for
-  the next 5 edge counts) — over 500-tick windows. Classical toy
-  only: D is a geometric overlap measure, not consciousness or
+  the next 5 edge counts) — over 500-tick windows. v0.3.0 rebuilds
+  the superposition cell with second-neighbour wiring only (no
+  cross-level fan-out at stage 0), so the levels start unaligned
+  in both wirings, and adds the locking-stage diagnostic (first
+  stage with PLV >= 0.80 for 5 consecutive stages) alongside the
+  jump stage. v0.3.1 replicates the two main cells with 10 seeds
+  (the frozen {7, 21, 42} plus 7 fresh seeds) and rate-framed
+  bars: the genuine-merge rate is 5/10 in both wirings with
+  identical first-genuine-stage distributions, and seed 21 was
+  not a fluke (4/7 fresh seeds genuine). v0.4.0 tests cI's
+  central mechanism for the first time — the OPPOSING observer:
+  two rings M=48 with opposing frame pulls (half A toward Phi,
+  half B toward Phi+pi) at matched total coupling. Opposition
+  creates antiphase order (R2 0.646 vs consensus 0.640, r_all
+  0.057 vs 0.861) and sustains coherence (r ~0.85-0.87) and
+  frequency entrainment (dispersion 0.0025 vs 0.0023), but
+  pattern-overlap D is 0.09 lower than consensus (0.18 for the
+  opposing half alone) because the frame reference sits ~1 rad
+  from the pattern; the falsifier did not fire, so
+  cI-opposition is not falsified in the toy. Classical toy only:
+  D is a geometric overlap measure, not consciousness or
   experience; no claim about real atoms, brains, or living
   organisms.
 keywords:

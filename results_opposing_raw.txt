@@ -1,0 +1,55 @@
+consciousness-waves-membrane v0.4.0 (the opposing-frame experiment) — toy simulation of geometry, NOT consciousness.
+Frozen prereg: PREREG_OPPOSING.md (2026-12-08). Seeds {7, 21, 42}. Sigma sweep 0.00..0.60.
+
+--- seed 7 ---
+  OPP done
+  CON done
+  OFF done
+--- seed 21 ---
+  OPP done
+  CON done
+  OFF done
+--- seed 42 ---
+  OPP done
+  CON done
+  OFF done
+
+========================================================================
+OPPOSING VERDICTS (frozen bars in PREREG_OPPOSING.md)
+========================================================================
+O1: FAIL
+  D sustained (target-relative, sweep means): D_opp=0.4787 vs D_cons=0.5683 (bar: D_opp >= D_cons - 0.05); gap=-0.0897
+O1b: FAIL
+  opposing half alone: D^opp_B=0.4594 vs D^cons_B=0.6387 (bar: >= D^cons_B - 0.05); gap=-0.1793
+O2: FAIL
+  antiphase order, absolute (sweep mean): R2_opp=0.6455 (bar >= 0.8); R2_cons=0.6397, R2_off=0.1533
+O2b: PASS
+  antiphase order, relative (sweep means): R2_opp=0.6455 vs R2_cons=0.6397 (bar: >= R2_cons - 0.05) and R2_off=0.1533 (bar: >= R2_off + 0.1)
+O3: PASS
+  frequency entrainment held (sweep means): disp_opp=0.0025 vs disp_cons=0.0023 (bar: <= disp_cons + 0.005); disp_off=0.0096
+O4: FAIL
+  FALSIFIER — opposition destroys (sweep means): D_opp=0.4787 vs D_cons=0.5683 (fires iff D_opp < D_cons - 0.15); R2_opp=0.6455 (fires iff < 0.5). PASS means the falsifier FIRED.
+O5: PASS
+  consensus sanity (sweep means): D_cons=0.5683 vs D_off=0.4527 (bar: >= D_off + 0.1); gap=+0.1156
+O6: PASS
+  in-phase cancellation / alignment (sweep means): r_all_opp=0.0570 (bar <= 0.5), r_all_cons=0.8605 (bar >= 0.7)
+O7: PASS
+  within-group coherence survives (sweep means): r_A opp=0.8721 vs cons=0.8721 (bar: >= cons - 0.1); r_B opp=0.8544 vs cons=0.8675
+
+5/9 claims PASS.
+
+Per-sigma tables (3-seed means):
+  OPP D (target-relative): 0.722, 0.715, 0.700, 0.676, 0.643, 0.599, 0.540, 0.449, 0.348, 0.295, 0.204, 0.147, 0.185
+  OPP R2: 0.993, 0.984, 0.957, 0.913, 0.854, 0.781, 0.696, 0.603, 0.501, 0.402, 0.309, 0.230, 0.169
+  OPP r_all: 0.009, 0.013, 0.020, 0.028, 0.036, 0.044, 0.053, 0.061, 0.076, 0.086, 0.094, 0.106, 0.116
+  OPP disp: 0.0000, 0.0001, 0.0001, 0.0002, 0.0002, 0.0003, 0.0004, 0.0005, 0.0010, 0.0021, 0.0045, 0.0093, 0.0139
+  CON D (target-relative): 0.795, 0.789, 0.776, 0.756, 0.727, 0.688, 0.635, 0.552, 0.446, 0.400, 0.309, 0.242, 0.274
+  CON R2: 0.969, 0.961, 0.937, 0.896, 0.841, 0.773, 0.693, 0.603, 0.504, 0.408, 0.315, 0.235, 0.181
+  CON r_all: 0.992, 0.990, 0.984, 0.973, 0.958, 0.937, 0.912, 0.880, 0.839, 0.788, 0.724, 0.642, 0.568
+  CON disp: 0.0000, 0.0001, 0.0001, 0.0002, 0.0002, 0.0003, 0.0004, 0.0005, 0.0010, 0.0018, 0.0040, 0.0084, 0.0128
+  OFF D (target-relative): 0.723, 0.716, 0.669, 0.630, 0.568, 0.492, 0.444, 0.402, 0.346, 0.323, 0.249, 0.186, 0.138
+  OFF R2: 0.238, 0.227, 0.210, 0.169, 0.168, 0.167, 0.145, 0.132, 0.125, 0.115, 0.105, 0.098, 0.094
+  OFF r_all: 0.725, 0.717, 0.674, 0.637, 0.578, 0.506, 0.460, 0.425, 0.370, 0.346, 0.280, 0.219, 0.182
+  OFF disp: 0.0000, 0.0001, 0.0010, 0.0018, 0.0025, 0.0049, 0.0067, 0.0093, 0.0131, 0.0171, 0.0204, 0.0229, 0.0253
+END
+data also written to results_opposing_data.json

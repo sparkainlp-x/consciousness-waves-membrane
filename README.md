@@ -56,8 +56,54 @@ well a coarse internal reading tracks the true D across a noise sweep.
 | `results_sustained.md` | Measured v0.2.0 results: PASS/FAIL per frozen claim, with numbers. |
 | `results_sustained_raw.txt` | Raw console output of the v0.2.0 run. |
 | `results_sustained_data.json` | Full v0.2.0 Q/PLV series and claim details. |
+| `PREREG_NOFANOUT.md` | Frozen preregistration for v0.3.0 (2026-12-08): superposition without the pre-locking fan-out. 10 claims (N-H0–N-H8, N-L1). |
+| `nofanout.py` | The v0.3.0 experiment (stdlib only; reuses `waves.py` and `sustained.py` without modifying either). |
+| `tests_nofanout.py` | 9 tests (plain asserts; `python3 tests_nofanout.py`), including the (F,P) seed-21 exact reproduction of v0.2.0. |
+| `run_nofanout.py` | Runs the v0.3.0 suite and tees output to `results_nofanout_raw.txt`. |
+| `results_nofanout.md` | Measured v0.3.0 results: PASS/FAIL per frozen claim, with numbers. |
+| `results_nofanout_raw.txt` | Raw console output of the v0.3.0 run. |
+| `results_nofanout_data.json` | Full v0.3.0 Q/PLV series, locking stages, and claim details. |
+| `PREREG_REPLICATION10.md` | Frozen preregistration for v0.3.1 (2026-12-08): 10-seed replication of the two main cells only, (S2,P) and (F,P). 8 claims (R-H1, R-H4, R-H6, R-H7, R-H8, R-L1, R-L2, R-FLUKE), rate-framed at the v0.3.0 observed rate (≥ 3/10). Seeds {7, 21, 42} plus 7 fresh seeds {3, 11, 13, 17, 23, 29, 31}, frozen before any measurement on them. |
+| `replication10.py` | The v0.3.1 experiment (stdlib only; reuses `nofanout.py` and `sustained.py` without modifying either). |
+| `tests_replication10.py` | 9 tests (plain asserts; `python3 tests_replication10.py`), including synthetic verdict checks and a smoke test on frozen seed 7 only (no fresh seed is measured in the tests). |
+| `run_replication10.py` | Runs the v0.3.1 suite and tees output to `results_replication10_raw.txt`. |
+| `results_replication10.md` | Measured v0.3.1 results: PASS/FAIL per frozen claim, with numbers. |
+| `results_replication10_raw.txt` | Raw console output of the v0.3.1 run. |
+| `results_replication10_data.json` | Full v0.3.1 Q/PLV series, locking stages, and claim details. |
+| `PREREG_OPPOSING.md` | Frozen preregistration for v0.4.0 (2026-12-08): the opposing-frame experiment — the first test of cI's central mechanism (opposition). Two rings M=48, ±DELTA, opposing frame pulls (half A toward Phi, half B toward Phi+pi, kappa_f = +0.15 vs -0.15), matched total coupling (0.45 per oscillator), kappa_p = 0.03 (required for D to be a measure), sigma sweep 0.00..0.60. 9 claims (O1, O1b, O2, O2b, O3, O4, O5, O6, O7), judged on sweep means. Phi is group A's mean phasor direction (not the global mean — that self-extinguishes under opposition). |
+| `opposing.py` | The v0.4.0 experiment (stdlib only; reuses `waves.py` without modifying it — the opposing frame is a subclass overriding step() only). |
+| `tests_opposing.py` | 8 tests (plain asserts; `python3 tests_opposing.py`), including the kappa_f = 0 bit-for-bit reproduction of `waves.System`, the coupling-total distribution check, the R2 definition, the A-identity between OPP and CON, and three synthetic verdict cases (all-pass, falsifier, intermediate). |
+| `run_opposing.py` | Runs the v0.4.0 suite and tees output to `results_opposing_raw.txt`. |
+| `results_opposing.md` | Measured v0.4.0 results: PASS/FAIL per frozen claim, with numbers. |
+| `results_opposing_raw.txt` | Raw console output of the v0.4.0 run. |
+| `results_opposing_data.json` | Full v0.4.0 tables: every condition, seed, and sigma (D, r, R2, dispersion, align_B, Phi_A_cos). |
+| `PREREG_VERIFICATION_SUITE.md` | Frozen preregistration for the verification suite (2026-12-08): §7.2–§7.7 from the evaluation, as implemented in `verify_all.py`. 8 claims (7.2, 7.3a, 7.3b, 7.4-G, 7.4-D, 7.5, 7.6, 7.7) with frozen bars; includes a pre-run fix note (Fix F1, §7.2 Hebbian loop — the only code change). §7.1 belongs to PREREG_OPPOSING.md, not this document. |
+| `verify_all.py` | The verification suite (NumPy + matplotlib; run with `/usr/bin/python3.12`): implements §7.1–§7.7. Independent implementation (different RNG stream from `waves.py`), not a bit-for-bit replication. |
+| `results_verification_suite.md` | Measured verification-suite results: PASS/FAIL per frozen claim, with numbers. **3/8 PASS (7.2, 7.3a, 7.4-D).** Includes the §7.1 cross-check (stdlib `opposing.py` vs vectorized `exp_71` — different designs, only R₂ shared). |
+| `output/verification_results.json` | Full verification-suite numbers (3-seed means; per-seed values not stored — see prereg §7.8 note). |
+| `output/evaluation_experiments.png` | Diagnostic figure (2×2): §7.3a calibration, §7.3b hysteresis, §7.4 geometry vs degree, §7.6 erasure fidelity. |
+| `EVALUATION_OUTSIDE_BOX.md` | Deep outside-the-box evaluation of the program (separate work, 2026-12-08): literature, challenged assumptions, robustness ranking, ranked next experiments. Not part of any version's claims. |
 | `LICENSE` | AGPL-3.0. |
 | `CITATION.cff` | Citation metadata. |
+
+## Verification suite — status (2026-12-08)
+
+The evaluation's ranked experiments §7.2–§7.7 were frozen in
+`PREREG_VERIFICATION_SUITE.md` and run once via `verify_all.py`
+(67 s, exit 0). **3/8 PASS: 7.2** (the pattern is self-generated —
+Hebbian learning finds k = 1 and tracks it as well as the imposed
+template), **7.3a** (all-to-all K_c matches theory to 8% / 0.3%),
+**7.4-D** (only degree matters — honeycomb, shuffled honeycomb and
+random 3-regular agree within 0.02). **FAIL: 7.3b** (no hysteresis
+on either lattice), **7.4-G** (geometry does nothing), **7.5**
+(awareness tracks any D variation, including diffusion-driven —
+the flat-D control never went flat), **7.6** (no erasure threshold;
+fidelity ~0.95 at all deletion fractions — the test was too easy),
+**7.7** (negative κ is genuine disorder, R₂ = 0.20 — the yin-yang
+negative stands). §7.1 (`opposing.py`, v0.4.0): **5/9 PASS** —
+opposition creates real antiphase order and sustains coherence and
+entrainment, but not pattern-overlap D at the frozen level; see
+`results_opposing.md`. Full scoring: `results_verification_suite.md`.
 
 ## Design (summary)
 
@@ -114,6 +160,33 @@ well a coarse internal reading tracks the true D across a noise sweep.
    concurrent per-step PLV. Rings (Exp 2 machinery) and honeycomb
    (Exp 4 machinery, 6 cells). A merge is genuine only if the PLV
    rises across the jump (PLV_post ≥ 0.80 AND ΔPLV ≥ 0.10).
+8. **Exp 6H (v0.3.0, superposition without the fan-out)** — the
+   superposition cell rebuilt with W2 as second-neighbour wiring
+   ONLY (no cross-level fan-out at stage 0), so the levels start
+   unaligned in both wirings; same frozen bars, seeds, and
+   500-tick windows as v0.2.0. Plus the locking-stage diagnostic
+   (first stage with PLV ≥ 0.80 for 5 consecutive stages) recorded
+   alongside the jump stage, to test the two-stage merge directly.
+9. **Exp 7 (v0.3.1, 10-seed replication)** — ONLY the two main
+   cells, (S2,P) and (F,P), with 10 seeds (the frozen {7, 21, 42}
+   plus 7 fresh seeds {3, 11, 13, 17, 23, 29, 31}). Same bars as
+   v0.3.0, re-framed as rates (≥ 3/10, the v0.3.0 observed rate
+   rounded down), plus a fresh-seed-only fluke check (R-FLUKE)
+   and a locking-agreement claim (R-L2). Turns the single
+   coincident data point of v0.3.0 (seed 21, stage 5) into a
+   distribution and gives synchronization ten chances instead of
+   three.
+10. **Exp 8 (v0.4.0, the opposing-frame experiment)** — the first
+    test of cI's central mechanism: two rings M=48, ±DELTA, with
+    opposing frame pulls (half A toward Phi, half B toward
+    Phi+pi, kappa_f = +0.15 vs -0.15) at matched total coupling
+    (0.45 per oscillator), kappa_p = 0.03, sigma sweep 0.00..0.60,
+    seeds {7, 21, 42}. Co-primary measures: D (target-relative),
+    R2 = |(1/N) sum e^{2i theta}| (antiphase order), and the
+    frequency dispersion (std of time-mean per-tick phase
+    advances). Antiphase order is (R2 high AND r_all low) — r
+    alone would misread it as disorder. Controls: consensus
+    frames (both halves toward Phi) and no frame.
 
 ## Running
 
@@ -122,6 +195,12 @@ python3 tests.py             # 14 tests (v0.1.0)
 python3 run.py               # full v0.1.0 suite, ~4 min; output to results_raw.txt
 python3 tests_sustained.py   # 10 tests (v0.2.0)
 python3 run_sustained.py     # full v0.2.0 suite, ~6 min; output to results_sustained_raw.txt
+python3 tests_nofanout.py    # 9 tests (v0.3.0)
+python3 run_nofanout.py      # full v0.3.0 suite, ~3 min; output to results_nofanout_raw.txt
+python3 tests_replication10.py    # 9 tests (v0.3.1)
+python3 run_replication10.py      # full v0.3.1 suite, ~3 min; output to results_replication10_raw.txt
+python3 tests_opposing.py         # 8 tests (v0.4.0)
+python3 run_opposing.py           # full v0.4.0 suite, ~1 min; output to results_opposing_raw.txt
 ```
 
 Python ≥ 3.10, stdlib only. No numpy, no network, no files read
@@ -130,15 +209,43 @@ or written outside this directory (except the console output).
 ## Results
 
 See `results.md` for the measured v0.1.0 PASS/FAIL per frozen claim
-(6/10 original, 2/6 addendum), and `results_sustained.md` for the
-measured v0.2.0 PASS/FAIL (3/10 testable, 1 not testable). The
-v0.2.0 headline: no genuine single-merge event in the main
+(6/10 original, 2/6 addendum), `results_sustained.md` for the
+measured v0.2.0 PASS/FAIL (3/10 testable, 1 not testable),
+`results_nofanout.md` for the measured v0.3.0 PASS/FAIL (1/9
+testable, 1 not testable), `results_replication10.md` for the
+measured v0.3.1 PASS/FAIL (4/8 testable, 0 not testable), and
+`results_opposing.md` for the measured v0.4.0 PASS/FAIL (5/9).
+The v0.2.0 headline: no genuine single-merge event in the main
 conditions — the merge is gradual, in two stages (phase-locking
 first, coherence jump later), and the one genuine cross-level
 merge in the whole run happened in the fixed-wiring diagnostic,
 not in superposition, because the superposition's cross-level
-fan-out pre-locks the levels from stage 0. The frozen bars were
-never moved to force a pass; honest FAILs are kept visible.
+fan-out pre-locks the levels from stage 0. The v0.3.0 headline:
+removing the fan-out lets superposition produce a genuine merge —
+but at the same seed and the same stage as fixed wiring (seed 21,
+stage 5), riding the same drift-locking event; the locking stage
+is set by the seed, not the wiring or the edge order. The v0.3.1
+headline: seed 21 was not a fluke — at 10 seeds the genuine-merge
+rate is 5/10 in both wirings, with identical first-genuine-stage
+distributions (median 6 vs 6) and locking stages agreeing in
+10/10 seeds; the only difference in the whole run is which level
+jumps in seed 21. Synchronization is still unanswered for the
+fourth time running, because every jump is at L2 and L3 never
+jumps. The v0.4.0 headline: opposition was finally tested — and
+it works as order, not destruction. Two rings pulled toward
+opposite frame targets lock antiphase: their 2-fold order equals
+consensus (R2 0.646 vs 0.640), their in-phase order cancels
+(r_all 0.057 vs 0.861), each ring stays coherent (r ~0.85–0.87),
+and their frequencies stay entrained (dispersion 0.0025 vs
+0.0023). What opposition does not do, in this geometry, is
+sustain pattern-overlap D at the cI-faithful level (gap -0.090,
+-0.179 for the opposing half alone), because the frame reference
+sits ~1 rad from the pattern and B is held at the frame target,
+not at the pattern — D_B^opp ≈ r_B × cos(Phi_A). The falsifier
+did not fire: no collapse, so cI-opposition is not falsified in
+the toy — but the prediction did not pass either. The frozen
+bars were never moved to force a pass; honest FAILs are kept
+visible.
 
 ## Licence
 

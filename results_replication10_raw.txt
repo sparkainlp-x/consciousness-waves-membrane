@@ -1,0 +1,119 @@
+consciousness-waves-membrane v0.3.1 (10-seed replication of the two main cells) — toy simulation of geometry, NOT consciousness.
+Frozen prereg: PREREG_REPLICATION10.md (2026-12-08). Seeds [7, 21, 42, 3, 11, 13, 17, 23, 29, 31]. 500 ticks per stage.
+
+--- seed 7 ---
+  exp6h (S2,P) done
+  exp6h (F,P) done
+--- seed 21 ---
+  exp6h (S2,P) done
+  exp6h (F,P) done
+--- seed 42 ---
+  exp6h (S2,P) done
+  exp6h (F,P) done
+--- seed 3 ---
+  exp6h (S2,P) done
+  exp6h (F,P) done
+--- seed 11 ---
+  exp6h (S2,P) done
+  exp6h (F,P) done
+--- seed 13 ---
+  exp6h (S2,P) done
+  exp6h (F,P) done
+--- seed 17 ---
+  exp6h (S2,P) done
+  exp6h (F,P) done
+--- seed 23 ---
+  exp6h (S2,P) done
+  exp6h (F,P) done
+--- seed 29 ---
+  exp6h (S2,P) done
+  exp6h (F,P) done
+--- seed 31 ---
+  exp6h (S2,P) done
+  exp6h (F,P) done
+
+========================================================================
+REPLICATION VERDICTS (frozen bars in PREREG_REPLICATION10.md)
+========================================================================
+R-H1: FAIL
+  sustained jump exists, (S2,P): 5/10 seeds with >= 1 sustained jump at L2 (seeds [21, 11, 13, 17, 31]) and 0/10 at L3 (seeds []) (bar >= 3/10 each); medians L2=0.5, L3=0.0
+R-H4: PASS
+  genuine merge (S2,P): 5/10 seeds with a genuine sustained jump (bar >= 3/10); seeds with any sustained jump: 5/10 (seeds [11, 13, 17, 21, 31]); seed#1 L2 k=5: PLV 0.508 -> 0.847; seed#4 L2 k=7: PLV 0.755 -> 0.892; seed#5 L2 k=5: PLV 0.384 -> 0.863; seed#6 L2 k=6: PLV 0.671 -> 0.981; seed#9 L2 k=9: PLV 0.691 -> 0.812
+R-H6: FAIL
+  synchronization (S2,P): 0/10 seeds synchronized (bar >= 3/10); only 0/10 seeds have jumps at BOTH levels (seeds []) — fewer than 3, so the claim FAILs (same rule as N-H6, scaled); no synchronized seeds
+R-H7: PASS
+  fixed control replicates (F,P): 5/10 seeds with a genuine sustained jump (bar >= 3/10); seeds with any sustained jump: 5/10 (seeds [11, 13, 17, 21, 31]); seed#4 L2 k=7: PLV 0.755 -> 0.892; seed#5 L2 k=5: PLV 0.328 -> 0.863; seed#6 L2 k=6: PLV 0.684 -> 0.981; seed#9 L2 k=9: PLV 0.691 -> 0.812; seed#1 L3 k=5: PLV 0.287 -> 0.847; seed 21 reproduces exactly: (F,P) L3 k=5, PLV 0.287 -> 0.847
+R-H8: FAIL
+  later-or-equal: median first-genuine-jump stage (S2,P)=6 (seeds [(21, 5), (13, 5), (17, 6), (11, 7), (31, 9)]) vs (F,P)=6 (seeds [(21, 5), (13, 5), (17, 6), (11, 7), (31, 9)]) (bar: S2,P strictly earlier)
+R-L1: FAIL
+  two-stage merge (S2,P): 0/10 seeds are locking-first (bar >= 3/10); fewer than 3 seeds have both a locking stage and a jump at any level
+R-L2: PASS
+  locking stage agrees across wirings: 10/10 seeds (bar >= 7/10); agreeing seeds [7, 21, 42, 3, 11, 13, 17, 23, 29, 31]; L* (S2,P) = {7: 8, 21: 5, 42: 6, 3: 15, 11: 7, 13: 5, 17: 6, 23: 5, 29: 5, 31: None}; L* (F,P) = {7: 8, 21: 5, 42: 6, 3: 15, 11: 7, 13: 5, 17: 6, 23: 5, 29: 5, 31: None}
+R-FLUKE: PASS
+  seed 21 is not a fluke (fresh seeds only): 4/7 fresh seeds have a genuine sustained jump under (S2,P) (bar >= 2/7; v0.3.0 point rate 1/3 expects ~2.3 of 7); genuine fresh seeds [11, 13, 17, 31]
+
+4/8 testable claims PASS (0 not testable).
+diagnostics (no claim): per-seed sustained counts and first-genuine stages:
+  (S2,P) seed 7: L2 events [], L3 events [], L*=8
+  (S2,P) seed 21: L2 events [5], L3 events [], L*=5
+  (S2,P) seed 42: L2 events [], L3 events [], L*=6
+  (S2,P) seed 3: L2 events [], L3 events [], L*=15
+  (S2,P) seed 11: L2 events [7], L3 events [], L*=7
+  (S2,P) seed 13: L2 events [5], L3 events [], L*=5
+  (S2,P) seed 17: L2 events [6], L3 events [], L*=6
+  (S2,P) seed 23: L2 events [], L3 events [], L*=5
+  (S2,P) seed 29: L2 events [], L3 events [], L*=5
+  (S2,P) seed 31: L2 events [9], L3 events [], L*=None
+  (F,P) seed 7: L2 events [], L3 events [], L*=8
+  (F,P) seed 21: L2 events [], L3 events [5], L*=5
+  (F,P) seed 42: L2 events [], L3 events [], L*=6
+  (F,P) seed 3: L2 events [], L3 events [], L*=15
+  (F,P) seed 11: L2 events [7], L3 events [], L*=7
+  (F,P) seed 13: L2 events [5], L3 events [], L*=5
+  (F,P) seed 17: L2 events [6], L3 events [], L*=6
+  (F,P) seed 23: L2 events [], L3 events [], L*=5
+  (F,P) seed 29: L2 events [], L3 events [], L*=5
+  (F,P) seed 31: L2 events [9], L3 events [], L*=None
+locking/jump classification (seed, cell, level, L*, k*, class):
+  seed 7 (S2,P) L2: L*=8, k*=None, locking only
+  seed 7 (S2,P) L3: L*=8, k*=None, locking only
+  seed 21 (S2,P) L2: L*=5, k*=5, coincident
+  seed 21 (S2,P) L3: L*=5, k*=None, locking only
+  seed 42 (S2,P) L2: L*=6, k*=None, locking only
+  seed 42 (S2,P) L3: L*=6, k*=None, locking only
+  seed 3 (S2,P) L2: L*=15, k*=None, locking only
+  seed 3 (S2,P) L3: L*=15, k*=None, locking only
+  seed 11 (S2,P) L2: L*=7, k*=7, coincident
+  seed 11 (S2,P) L3: L*=7, k*=None, locking only
+  seed 13 (S2,P) L2: L*=5, k*=5, coincident
+  seed 13 (S2,P) L3: L*=5, k*=None, locking only
+  seed 17 (S2,P) L2: L*=6, k*=6, coincident
+  seed 17 (S2,P) L3: L*=6, k*=None, locking only
+  seed 23 (S2,P) L2: L*=5, k*=None, locking only
+  seed 23 (S2,P) L3: L*=5, k*=None, locking only
+  seed 29 (S2,P) L2: L*=5, k*=None, locking only
+  seed 29 (S2,P) L3: L*=5, k*=None, locking only
+  seed 31 (S2,P) L2: L*=None, k*=9, jump only
+  seed 31 (S2,P) L3: L*=None, k*=None, neither
+  seed 7 (F,P) L2: L*=8, k*=None, locking only
+  seed 7 (F,P) L3: L*=8, k*=None, locking only
+  seed 21 (F,P) L2: L*=5, k*=None, locking only
+  seed 21 (F,P) L3: L*=5, k*=5, coincident
+  seed 42 (F,P) L2: L*=6, k*=None, locking only
+  seed 42 (F,P) L3: L*=6, k*=None, locking only
+  seed 3 (F,P) L2: L*=15, k*=None, locking only
+  seed 3 (F,P) L3: L*=15, k*=None, locking only
+  seed 11 (F,P) L2: L*=7, k*=7, coincident
+  seed 11 (F,P) L3: L*=7, k*=None, locking only
+  seed 13 (F,P) L2: L*=5, k*=5, coincident
+  seed 13 (F,P) L3: L*=5, k*=None, locking only
+  seed 17 (F,P) L2: L*=6, k*=6, coincident
+  seed 17 (F,P) L3: L*=6, k*=None, locking only
+  seed 23 (F,P) L2: L*=5, k*=None, locking only
+  seed 23 (F,P) L3: L*=5, k*=None, locking only
+  seed 29 (F,P) L2: L*=5, k*=None, locking only
+  seed 29 (F,P) L3: L*=5, k*=None, locking only
+  seed 31 (F,P) L2: L*=None, k*=9, jump only
+  seed 31 (F,P) L3: L*=None, k*=None, neither
+END
+data also written to results_replication10_data.json
