@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: Brisson
+    given-names: Jean-Francois
+    orcid: https://orcid.org/0009-0000-9778-5374
+    affiliation: Spark AI NLP
+title: "Consciousness Waves Membrane"
+version: 0.2.0
+date-released: 2026-12-08
+license: AGPL-3.0-only
+abstract: >-
+  Preregistered classical toy simulation of multiple consciousness
+  waves at levels of evolution inside a holographic membrane: from
+  a single atom (N=1) to multiple connections (living organisms,
+  N=192). Measures the self-determination factor D, the convergence
+  frame, membrane entropy performance, eureka (interconnection)
+  events, and the awareness factor A. v0.2.0 retests the eureka
+  with a sharper definition — a SUSTAINED jump (dQ >= 0.10 at one
+  edge AND the Q level stays >= 0.10 above its pre-jump mean for
+  the next 5 edge counts) — over 500-tick windows. Classical toy
+  only: D is a geometric overlap measure, not consciousness or
+  experience; no claim about real atoms, brains, or living
+  organisms.
+keywords:
+  - classical simulation
+  - phase oscillators
+  - honeycomb lattice
+  - preregistration
+  - membrane
+repository-code: https://github.com/sparkainlp-x/consciousness-waves-membrane

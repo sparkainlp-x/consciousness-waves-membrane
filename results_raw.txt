@@ -1,0 +1,76 @@
+consciousness-waves-membrane v0.1.0 — toy simulation of geometry, NOT consciousness.
+Frozen prereg: PREREG.md (2026-12-08). Seeds {7, 21, 42}.
+
+--- seed 7 ---
+  exp1 done
+  exp1b done
+  exp2 zip/on done
+  exp2 zip/off done
+  exp2 random/on done
+  exp3 done
+  exp4 (4 cells) done
+  exp3b done
+--- seed 21 ---
+  exp1 done
+  exp1b done
+  exp2 zip/on done
+  exp2 zip/off done
+  exp2 random/on done
+  exp3 done
+  exp4 (4 cells) done
+  exp3b done
+--- seed 42 ---
+  exp1 done
+  exp1b done
+  exp2 zip/on done
+  exp2 zip/off done
+  exp2 random/on done
+  exp3 done
+  exp4 (4 cells) done
+  exp3b done
+
+========================================================================
+VERDICTS (against the frozen bars in PREREG.md)
+========================================================================
+P1: FAIL
+  D(level) frame ON = [0.8503, 0.9188, 0.918, 0.9171]; monotone=False (inversions=2, max size=0.0008); gap L3-L0=0.0669 (bar >=0.15); fit on 1/sqrt(N): slope=-0.0765 (bar <0), R2=0.9095 (bar >=0.70)
+P2: FAIL
+  D(level) frame OFF = [0.3238, 0.7996, 0.7779, 0.7625]; gap L3-L0=0.4387 (bar <0.15 for 'no growth')
+F1: PASS
+  F frame alignment: ON=0.9667 (bar >=0.90), OFF=0.8264 (bar <0.90)
+F2: PASS
+  D-spread L3-L0: ON=0.0669 vs OFF=0.4387 (bar: ON < OFF)
+S1: PASS
+  D(level) separate, frame ON = [0.2882, 0.8358, 0.9062, 0.9166]; gap L3-L0=0.6284 (bar >=0.15)
+E1: PASS
+  eureka count, frame ON zip (median of 3 seeds): L2(M=24)=2, L3(M=96)=5 (bar >=1 each); L1(M=4)=1 (reported only); median max |dQ|: L2=0.1500, L3=0.1629
+E2: FAIL
+  eureka count, frame OFF zip (median): L2=1, L3=0 (bar =0 each)
+E3: FAIL
+  eureka count, frame ON random order (median): L2=2, L3=7 (bar =0 each); median max |dQ|: L2=0.1585, L3=0.2181
+A1: PASS
+  awareness tracking (coarse 3-bit reading on D): L2 slope=0.9392 (bar [0.8,1.2]), blind=0.14285714285714285 (bar <=0.25); L3 slope=1.0316, blind=0.0
+A2: PASS
+  A slopes by level: L0=0.0000, L1=0.4393, L2=0.9392, L3=1.0316 (bar: A(L3) >= A(L0))
+
+6/10 claims PASS.
+
+========================================================================
+ADDENDUM VERDICTS (frozen bars in PREREG_ADDENDUM_2026-12-08.md)
+========================================================================
+Y1: FAIL
+  synchronization (S,G): 0/3 seeds synchronized (bar >=2); per-seed L2 stage / L3 stage / PLV: None/None/0.997; None/None/0.996; None/None/0.997
+Y2: FAIL
+  control (F,P) NOT synchronized: 0/3 seeds not synchronized (bar >=2); per-seed L2 stage / L3 stage / PLV: 2/3/0.834; 1/3/0.894; 1/2/0.868
+Y0: FAIL
+  no events to compare: L3 event stages (S,G)=[], (F,G)=[] (bar: >=2 events each)
+Z1: FAIL
+  projection factor C (frame ON, 3-seed means): [0.8517, 0.9823, 0.9976, 0.9998]; adjacent steps [0.1306, 0.0153, 0.0022] (bar: no inversion < -0.05); C_L3 - C_L0 = 0.1481 (bar >= 0.30); leave-one-out C: [0.8507, 0.9812, 0.9963, 0.9968] (diagnostic)
+Z2: PASS
+  A*(L3)=1.0391 vs 0.80*A(L3)=0.8314 (bar: A*(L3) >= 0.80*A(L3))
+Z3: PASS
+  A*(L3) - A*(L0) = 1.0391 - 0.0000 = 1.0391 (bar >= 0.10); A slopes (combined membrane): L0=0.0000, L1=0.7863, L2=1.0327, L3=1.0393; A* by level: L0=0.0000, L1=0.7725, L2=1.0302, L3=1.0391
+  diagnostics (no claim): (F,G) synchronized 0/3 seeds; (S,P) synchronized 3/3 seeds; per-seed PLV (F,G): 0.995, 0.995, 0.996; (S,P): 0.981, 0.988, 0.984; (S,G): 0.997, 0.996, 0.997; (F,P): 0.834, 0.894, 0.868
+
+2/6 addendum claims PASS.
+END
