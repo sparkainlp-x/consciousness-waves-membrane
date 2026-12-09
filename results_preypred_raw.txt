@@ -1,0 +1,41 @@
+consciousness-waves-membrane v0.5.0 (the prey-and-predator experiment) — toy simulation of geometry, NOT consciousness.
+Frozen prereg: PREREG_PREYPRED.md (2026-12-08). Seeds {7, 21, 42}. Main strengths kappa_e = 0.15, kappa_h = 0.15 (disclosed pilot).
+
+--- seed 7 ---
+  exp_preypred done
+  exp_ladder done
+--- seed 21 ---
+  exp_preypred done
+  exp_ladder done
+--- seed 42 ---
+  exp_preypred done
+  exp_ladder done
+
+========================================================================
+PREY/PREDATOR VERDICTS (frozen bars in PREREG_PREYPRED.md)
+========================================================================
+R1: FAIL
+  evasion sustains D_prey under pursuit (3-seed means): D_prey both=-0.0723 vs pursuit-only=0.7830 (bar: both >= pursuit + 0.05); gap=-0.8553; per-seed D_prey both=[-0.0694, -0.0721, -0.0753], pursuit=[0.7993, 0.7611, 0.7887]
+R2: PASS
+  pursuit raises tracking T (3-seed means): T both=-0.0457 vs evasion-only=-0.9894 (bar: both >= evasion + 0.1); gap=+0.9437; T none=0.9445, T pursuit=0.9931 (diagnostics)
+R3: FAIL
+  chase cycle (3-seed mean autocorrelation peak of cos Delta): both amplitude=0.1441 (bar >= 0.3), none amplitude=0.0287 (bar < 0.1); per-seed both amplitudes=[0.0906, 0.1307, 0.2111], periods=[34, 39, 40]; per-seed none amplitudes=[0.0798, 0.0055, 0.0009], periods=[300, 218, 354]
+R4: FAIL
+  ladder D rises pro-rata with level (3-seed means): L0=0.7887, L1=0.9778, L2=0.7918, L3=-0.0723, L4=0.1417; steps=[0.189, -0.186, -0.8641, 0.2139] (bar: each >= 0.02)
+R5: PASS
+  pursuit costs the predator's self-knowing (3-seed means): D_pred both=0.1417 vs evasion-only=0.7648 (bar: both <= evasion - 0.03); gap=-0.6231; D_pred pursuit=0.9079, none=0.7648 (diagnostics)
+R6: FAIL
+  no extinction (3-seed means, both on): D_prey=-0.0723, D_pred=0.1417 (bar: both >= 0.5); per-seed D_prey both=[-0.0694, -0.0721, -0.0753], D_pred both=[0.1405, 0.1444, 0.1401]
+
+2/6 claims PASS.
+
+Per-seed table (both-on):
+  seed 7: D_prey=-0.0694, D_pred=0.1405, T=-0.0491, E=1.0491, chase_amp=0.0906, period=34
+  seed 21: D_prey=-0.0721, D_pred=0.1444, T=-0.0401, E=1.0401, chase_amp=0.1307, period=39
+  seed 42: D_prey=-0.0753, D_pred=0.1401, T=-0.0479, E=1.0479, chase_amp=0.2111, period=40
+Per-seed ladder:
+  seed 7: L0=0.7878, L1=0.9811, L2=0.7920, L3=-0.0694, L4=0.1405
+  seed 21: L0=0.7477, L1=0.9727, L2=0.7876, L3=-0.0721, L4=0.1444
+  seed 42: L0=0.8307, L1=0.9794, L2=0.7958, L3=-0.0753, L4=0.1401
+END
+data also written to results_preypred_data.json

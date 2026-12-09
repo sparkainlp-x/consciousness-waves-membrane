@@ -6,7 +6,7 @@ authors:
     orcid: https://orcid.org/0009-0000-9778-5374
     affiliation: Spark AI NLP
 title: "Consciousness Waves Membrane"
-version: 0.4.0
+version: 0.5.0
 date-released: 2026-12-08
 license: AGPL-3.0-only
 abstract: >-
@@ -37,10 +37,25 @@ abstract: >-
   pattern-overlap D is 0.09 lower than consensus (0.18 for the
   opposing half alone) because the frame reference sits ~1 rad
   from the pattern; the falsifier did not fire, so
-  cI-opposition is not falsified in the toy. Classical toy only:
-  D is a geometric overlap measure, not consciousness or
-  experience; no claim about real atoms, brains, or living
-  organisms.
+  cI-opposition is not falsified in the toy. v0.5.0 tests
+  prey and predator consciousness in the membrane: two
+  rings M=48, prey repelled from the predator's mean phase
+  (evasion) and predator attracted to the prey's mean phase
+  (pursuit), main strengths 0.15/0.15 from a disclosed
+  pilot that found no healthy cell, plus the ladder flower
+  → tree → insect → prey → predator. 2/6 PASS (R2, R5 —
+  both degenerate): in a membrane where all rings share one
+  stored pattern, evasion can only mean coherent
+  anti-pattern (D_prey −0.86, at the antipode 100% of the
+  time), pursuit can only mean extra anchoring (D_pred
+  0.91), and together they churn both rings incoherent
+  (r ≈ 0.37); the chase cycle exists (amplitude 0.14 at
+  the frozen strengths, 0.41–0.53 at 0.30/0.30) only where
+  D has collapsed; the ladder breaks at the insect step
+  (noise lowers D) and the prey step (fleeing is
+  off-pattern). Classical toy only: D is a geometric
+  overlap measure, not consciousness or experience; no
+  claim about real atoms, brains, or living organisms.
 keywords:
   - classical simulation
   - phase oscillators

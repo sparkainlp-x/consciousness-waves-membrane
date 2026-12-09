@@ -30,6 +30,12 @@ well a coarse internal reading tracks the true D across a noise sweep.
   honeycomb is bee geometry on a toy cylinder, not a real
   microtubule; the "superposition" is a classical mixture of two
   wirings (weights 0.5/0.25), not quantum superposition.
+  Prey, predator, evasion, pursuit, tracking, and the chase cycle
+  are named coupling rules between rings of oscillators, not animal
+  behavior; no claim about real flowers, trees, insects, animals,
+  brains, or living organisms. The ladder (flower → tree → insect
+  → prey → predator → animal → human) is a sequence of toy
+  configurations, not an evolutionary claim about nature.
 - **Not quantum mechanics.** Everything is classical: phases,
   sines, Gaussian noise. No Hilbert space, no entanglement, no
   collapse. The cI formalism's D, R, C are used as geometric
@@ -77,6 +83,13 @@ well a coarse internal reading tracks the true D across a noise sweep.
 | `results_opposing.md` | Measured v0.4.0 results: PASS/FAIL per frozen claim, with numbers. |
 | `results_opposing_raw.txt` | Raw console output of the v0.4.0 run. |
 | `results_opposing_data.json` | Full v0.4.0 tables: every condition, seed, and sigma (D, r, R2, dispersion, align_B, Phi_A_cos). |
+| `prereg_v0.5.0.md` | Frozen preregistration for v0.5.0 (2026-12-08): the prey-and-predator experiment — two rings M=48, prey repelled from the predator's mean phase (evasion, κ_e) and predator attracted to the prey's mean phase (pursuit, κ_h), main strengths κ_e = κ_h = 0.15 chosen by a disclosed 5×5 pilot sweep (seed 7 only) that found no healthy cell; the ladder L0 flower → L1 tree → L2 insect → L3 prey → L4 predator (L5 animal and L6 human named, NOT built). 6 claims (R1–R6), judged on 3-seed means. Chase cycle = autocorrelation peak of cos Δ, counted only after a dip to ≤ 0.0 (the pilot showed the naive first-local-max rule misreads the control's monotone decay as a 0.41 cycle). |
+| `preypred.py` | The v0.5.0 experiment (stdlib only; reuses `waves.py` without modifying it — the prey/predator cross-couplings live in a subclass overriding step() only). |
+| `tests_preypred.py` | 8 tests (plain asserts; `python3 tests_preypred.py`), including the κ_e = κ_h = 0 bit-for-bit reproduction of `waves.System`, the frozen v0.4.0 OFF regression gate (D[0] = 0.3843339208622494, seed 7, σ = 0.30, within 1e-12), the evasion-repels / pursuit-attracts synthetic checks, the chase-cycle definitions (including the dip rule), and two synthetic verdict cases (all-pass, falsifier). |
+| `run_preypred.py` | Runs the v0.5.0 suite and tees output to `results_preypred_raw.txt`. |
+| `results_v0.5.0.md` | Measured v0.5.0 results: PASS/FAIL per frozen claim, with numbers. **2/6 PASS (R2, R5 — both degenerate; see the file).** |
+| `results_preypred_raw.txt` | Raw console output of the v0.5.0 run. |
+| `results_preypred_data.json` | Full v0.5.0 tables: every condition and seed (D, r, T, E, mean |Δ|, locked/antipode fractions, chase amplitude/period/dip lag, full Δ series) plus the ladder. |
 | `PREREG_VERIFICATION_SUITE.md` | Frozen preregistration for the verification suite (2026-12-08): §7.2–§7.7 from the evaluation, as implemented in `verify_all.py`. 8 claims (7.2, 7.3a, 7.3b, 7.4-G, 7.4-D, 7.5, 7.6, 7.7) with frozen bars; includes a pre-run fix note (Fix F1, §7.2 Hebbian loop — the only code change). §7.1 belongs to PREREG_OPPOSING.md, not this document. |
 | `verify_all.py` | The verification suite (NumPy + matplotlib; run with `/usr/bin/python3.12`): implements §7.1–§7.7. Independent implementation (different RNG stream from `waves.py`), not a bit-for-bit replication. |
 | `results_verification_suite.md` | Measured verification-suite results: PASS/FAIL per frozen claim, with numbers. **3/8 PASS (7.2, 7.3a, 7.4-D).** Includes the §7.1 cross-check (stdlib `opposing.py` vs vectorized `exp_71` — different designs, only R₂ shared). |
@@ -187,6 +200,19 @@ entrainment, but not pattern-overlap D at the frozen level; see
     advances). Antiphase order is (R2 high AND r_all low) — r
     alone would misread it as disorder. Controls: consensus
     frames (both halves toward Phi) and no frame.
+11. **Exp 9 (v0.5.0, the prey-and-predator experiment)** — two
+    rings M=48, no frame: the prey ring is repelled from the
+    predator ring's mean phase (evasion, κ_e = 0.15) and the
+    predator ring is attracted to the prey ring's mean phase
+    (pursuit, κ_h = 0.15), both anchored toward the shared
+    stored pattern (κ_p = 0.03), σ = 0.30, seeds {7, 21, 42}.
+    Controls: none, evasion-only, pursuit-only, both-on.
+    Observables: D_prey, D_pred, T = tracking = mean cos Δ,
+    E = 1 − T, and the chase cycle (autocorrelation peak of
+    cos Δ, counted only after a dip to ≤ 0.0). Plus the ladder
+    L0 flower (anchor only) → L1 tree (low noise) → L2 insect
+    (high noise) → L3 prey → L4 predator (L5 animal and L6
+    human named, NOT built).
 
 ## Running
 
@@ -201,6 +227,8 @@ python3 tests_replication10.py    # 9 tests (v0.3.1)
 python3 run_replication10.py      # full v0.3.1 suite, ~3 min; output to results_replication10_raw.txt
 python3 tests_opposing.py         # 8 tests (v0.4.0)
 python3 run_opposing.py           # full v0.4.0 suite, ~1 min; output to results_opposing_raw.txt
+python3 tests_preypred.py         # 8 tests (v0.5.0)
+python3 run_preypred.py           # full v0.5.0 suite, ~10 s; output to results_preypred_raw.txt
 ```
 
 Python ≥ 3.10, stdlib only. No numpy, no network, no files read
@@ -213,8 +241,10 @@ See `results.md` for the measured v0.1.0 PASS/FAIL per frozen claim
 measured v0.2.0 PASS/FAIL (3/10 testable, 1 not testable),
 `results_nofanout.md` for the measured v0.3.0 PASS/FAIL (1/9
 testable, 1 not testable), `results_replication10.md` for the
-measured v0.3.1 PASS/FAIL (4/8 testable, 0 not testable), and
-`results_opposing.md` for the measured v0.4.0 PASS/FAIL (5/9).
+measured v0.3.1 PASS/FAIL (4/8 testable, 0 not testable),
+`results_opposing.md` for the measured v0.4.0 PASS/FAIL (5/9),
+and `results_v0.5.0.md` for the measured v0.5.0 PASS/FAIL
+(2/6).
 The v0.2.0 headline: no genuine single-merge event in the main
 conditions — the merge is gradual, in two stages (phase-locking
 first, coherence jump later), and the one genuine cross-level
@@ -243,7 +273,26 @@ sustain pattern-overlap D at the cI-faithful level (gap -0.090,
 sits ~1 rad from the pattern and B is held at the frame target,
 not at the pattern — D_B^opp ≈ r_B × cos(Phi_A). The falsifier
 did not fire: no collapse, so cI-opposition is not falsified in
-the toy — but the prediction did not pass either. The frozen
+the toy — but the prediction did not pass either. The v0.5.0
+headline: in a membrane where all rings share one stored
+pattern, prey/predator cross-couplings cannot create a
+sustained chase between self-knowing organisms. The shared
+pattern pins both rings to the same phase (T = 0.94 with no
+coupling at all); evasion can only mean coherent anti-pattern
+(D_prey = −0.86, at the antipode 100% of the time); pursuit
+can only mean extra anchoring (D_pred = 0.91, locked 100% of
+the time); together they churn both rings incoherent
+(r ≈ 0.37, Δ roughly uniform). The chase cycle exists —
+weakly at the frozen strengths (amplitude 0.14, period
+~35–40 ticks), strongly at (0.30, 0.30) (amplitude 0.41–0.53,
+period ~20) — only where D has collapsed. The ladder breaks
+at the insect step (noise lowers D: L1 0.978 → L2 0.792) and
+at the prey step (fleeing is off-pattern: L3 −0.072). The two
+passes (R2, R5) are degenerate: R2's +0.94 gap measures the
+collapse of the evasion-only baseline (T ≈ −1), since
+pursuit raises T by only +0.05 over no coupling; R5's −0.62
+gap measures the both-on churn, since pursuit alone RAISES
+D_pred. The frozen
 bars were never moved to force a pass; honest FAILs are kept
 visible.
 
