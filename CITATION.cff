@@ -6,8 +6,8 @@ authors:
     orcid: https://orcid.org/0009-0000-9778-5374
     affiliation: Spark AI NLP
 title: "Consciousness Waves Membrane"
-version: 0.5.0
-date-released: 2026-12-08
+version: 0.6.0
+date-released: 2026-12-09
 license: AGPL-3.0-only
 abstract: >-
   Preregistered classical toy simulation of multiple consciousness
@@ -53,9 +53,22 @@ abstract: >-
   the frozen strengths, 0.41–0.53 at 0.30/0.30) only where
   D has collapsed; the ladder breaks at the insect step
   (noise lowers D) and the prey step (fleeing is
-  off-pattern). Classical toy only: D is a geometric
-  overlap measure, not consciousness or experience; no
-  claim about real atoms, brains, or living organisms.
+  off-pattern). v0.6.0 gives each ring its OWN anchor
+  pattern (prey toward 0, predator toward π/2) and asks
+  whether the shared pattern was the wall: 3/7 PASS (R2,
+  R5, R7 — R2 and R5 genuine this time, their mechanisms
+  confirmed by clean single-arm measures: pursuit raises
+  tracking by +1.06 and costs the predator −0.53 against
+  a now-neutral control, T(none) = −0.09). But the
+  both-on run still collapses both rings to D ≈ 0.02
+  with r ≈ 0.36, and the chase cycle weakens to 0.06:
+  the wall held, and it is deeper than the shared
+  pattern — the cross-couplings at (0.15, 0.15), five
+  times the anchor, churn coherent rings incoherent
+  regardless of anchor geometry. Classical toy only: D
+  is a geometric overlap measure, not consciousness or
+  experience; no claim about real atoms, brains, or
+  living organisms.
 keywords:
   - classical simulation
   - phase oscillators

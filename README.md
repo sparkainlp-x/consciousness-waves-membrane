@@ -90,6 +90,13 @@ well a coarse internal reading tracks the true D across a noise sweep.
 | `results_v0.5.0.md` | Measured v0.5.0 results: PASS/FAIL per frozen claim, with numbers. **2/6 PASS (R2, R5 — both degenerate; see the file).** |
 | `results_preypred_raw.txt` | Raw console output of the v0.5.0 run. |
 | `results_preypred_data.json` | Full v0.5.0 tables: every condition and seed (D, r, T, E, mean |Δ|, locked/antipode fractions, chase amplitude/period/dip lag, full Δ series) plus the ladder. |
+| `prereg_v0.6.0.md` | Frozen preregistration for v0.6.0 (2026-12-09): distinct anchor patterns for prey and predator — prey toward 0, predator toward π/2 (orthogonal); everything else frozen from v0.5.0 (strengths, seeds, bars). 7 claims (R1–R6 with v0.5.0 bars unchanged, plus new R7: the none control is neutral, |T| ≤ 0.20). No pilot was run for this version. |
+| `anchors.py` | The v0.6.0 experiment (stdlib only; reuses `waves.py` and `preypred.py` without modifying either — the distinct anchors live in a subclass of PreyPredSystem overriding step() only; D is measured against each ring's own target). |
+| `tests_anchors.py` | 9 tests (plain asserts; `python3 tests_anchors.py`), including the τ_pred = 0.0 bit-for-bit reproduction of PreyPredSystem, the anchor-target convergence gate, the anchor force-direction and own-target-D synthetic checks, the frozen v0.4.0 OFF regression gate, and two synthetic verdict cases (all-pass, falsifier). |
+| `run_anchors.py` | Runs the v0.6.0 suite and tees output to `results_anchors_raw.txt`. |
+| `results_v0.6.0.md` | Measured v0.6.0 results: PASS/FAIL per frozen claim, with numbers. **3/7 PASS (R2, R5, R7 — R2 and R5 genuine this time; see the file).** |
+| `results_anchors_raw.txt` | Raw console output of the v0.6.0 run. |
+| `results_anchors_data.json` | Full v0.6.0 tables: every condition and seed (D, r, T, E, mean |Δ|, locked/antipode fractions, chase amplitude/period/dip lag, full Δ series) plus the ladder. |
 | `PREREG_VERIFICATION_SUITE.md` | Frozen preregistration for the verification suite (2026-12-08): §7.2–§7.7 from the evaluation, as implemented in `verify_all.py`. 8 claims (7.2, 7.3a, 7.3b, 7.4-G, 7.4-D, 7.5, 7.6, 7.7) with frozen bars; includes a pre-run fix note (Fix F1, §7.2 Hebbian loop — the only code change). §7.1 belongs to PREREG_OPPOSING.md, not this document. |
 | `verify_all.py` | The verification suite (NumPy + matplotlib; run with `/usr/bin/python3.12`): implements §7.1–§7.7. Independent implementation (different RNG stream from `waves.py`), not a bit-for-bit replication. |
 | `results_verification_suite.md` | Measured verification-suite results: PASS/FAIL per frozen claim, with numbers. **3/8 PASS (7.2, 7.3a, 7.4-D).** Includes the §7.1 cross-check (stdlib `opposing.py` vs vectorized `exp_71` — different designs, only R₂ shared). |
@@ -213,6 +220,16 @@ entrainment, but not pattern-overlap D at the frozen level; see
     L0 flower (anchor only) → L1 tree (low noise) → L2 insect
     (high noise) → L3 prey → L4 predator (L5 animal and L6
     human named, NOT built).
+12. **Exp 10 (v0.6.0, distinct anchor patterns)** — the
+    v0.5.0 wall test: was it the shared pattern, or
+    something deeper? Same two rings, same cross-couplings
+    and strengths (κ_e = κ_h = 0.15), but each ring anchors
+    toward its OWN target — prey toward 0, predator toward
+    π/2 (orthogonal). D is measured against each ring's own
+    target; T, E, Δ, and the chase cycle are computed in the
+    shared frame. Claims R1–R6 carry the v0.5.0 bars
+    unchanged; R7 is new (the none control is neutral,
+    |T| ≤ 0.20). No pilot was run for this version.
 
 ## Running
 
@@ -229,6 +246,8 @@ python3 tests_opposing.py         # 8 tests (v0.4.0)
 python3 run_opposing.py           # full v0.4.0 suite, ~1 min; output to results_opposing_raw.txt
 python3 tests_preypred.py         # 8 tests (v0.5.0)
 python3 run_preypred.py           # full v0.5.0 suite, ~10 s; output to results_preypred_raw.txt
+python3 tests_anchors.py          # 9 tests (v0.6.0)
+python3 run_anchors.py            # full v0.6.0 suite, ~10 s; output to results_anchors_raw.txt
 ```
 
 Python ≥ 3.10, stdlib only. No numpy, no network, no files read
@@ -244,7 +263,8 @@ testable, 1 not testable), `results_replication10.md` for the
 measured v0.3.1 PASS/FAIL (4/8 testable, 0 not testable),
 `results_opposing.md` for the measured v0.4.0 PASS/FAIL (5/9),
 and `results_v0.5.0.md` for the measured v0.5.0 PASS/FAIL
-(2/6).
+(2/6), and `results_v0.6.0.md` for the measured v0.6.0
+PASS/FAIL (3/7).
 The v0.2.0 headline: no genuine single-merge event in the main
 conditions — the merge is gradual, in two stages (phase-locking
 first, coherence jump later), and the one genuine cross-level
@@ -294,7 +314,19 @@ pursuit raises T by only +0.05 over no coupling; R5's −0.62
 gap measures the both-on churn, since pursuit alone RAISES
 D_pred. The frozen
 bars were never moved to force a pass; honest FAILs are kept
-visible.
+visible. The v0.6.0 headline: distinct anchors did
+everything they were supposed to do — the control is
+neutral (R7, T(none) = −0.09 vs 0.94), pursuit's gain
+(+1.06 clean) and cost (−0.53 clean) are real and
+measurable for the first time, evasion softened from
+coherent anti-pattern (D = −0.86) to a quadrature
+compromise (D = +0.29) — and the both-on run still
+collapses both rings to D ≈ 0.02 with r ≈ 0.36, the
+same churn to two decimals as v0.5.0, while the chase
+cycle weakens from 0.14 to 0.06. The shared pattern was
+not the wall; the wall is the cross-coupling dynamics
+at (0.15, 0.15), five times the anchor. The next test
+is the coupling/anchor ratio itself.
 
 ## Licence
 
