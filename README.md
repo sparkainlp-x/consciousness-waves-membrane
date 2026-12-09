@@ -97,6 +97,13 @@ well a coarse internal reading tracks the true D across a noise sweep.
 | `results_v0.6.0.md` | Measured v0.6.0 results: PASS/FAIL per frozen claim, with numbers. **3/7 PASS (R2, R5, R7 — R2 and R5 genuine this time; see the file).** |
 | `results_anchors_raw.txt` | Raw console output of the v0.6.0 run. |
 | `results_anchors_data.json` | Full v0.6.0 tables: every condition and seed (D, r, T, E, mean |Δ|, locked/antipode fractions, chase amplitude/period/dip lag, full Δ series) plus the ladder. |
+| `prereg_v0.7.0.md` | Frozen preregistration for v0.7.0 (2026-12-09): the ratio hypothesis behind the prey/predator wall — at the same distinct anchors (prey 0, predator π/2), two arms each changing ONE thing relative to the v0.6.0 baseline (ratio 5.0): arm WEAK with weaker cross-couplings (κ_e = κ_h = 0.05, κ_p = 0.03, ratio ~1.67) and arm STRONG with a stronger anchor (κ_p = 0.10, κ_e = κ_h = 0.15, ratio 1.5). R1–R7 per arm with v0.6.0 bars unchanged, plus new cross-arm headline R8 (at least one arm passes R6). No pilot was run for this version. Includes a pre-measurement correction note on regression gate 2 (the filed v0.6.0 data differs by 1 float ulp from a fresh Python 3.11 run). |
+| `ratio.py` | The v0.7.0 experiment (stdlib only; reuses `anchors.py` without modifying it — the ratio arms live in this module, calling DistinctAnchorSystem / measure_anchors / verdicts_anchors; D is measured against each ring's own target). |
+| `tests_ratio.py` | 12 tests (plain asserts; `python3 tests_ratio.py`), including the baseline bit-for-bit reproduction of `exp_anchors`, the arm-A none reproduction of v0.6.0, the per-arm coupling totals, the strong-anchor convergence gate, the frozen v0.4.0 OFF regression gate, the ladder lower rungs frozen across arms, and synthetic verdict cases (all-pass, falsifier, R8 one-side/neither/both). |
+| `run_ratio.py` | Runs the v0.7.0 suite and tees output to `results_ratio_raw.txt`. |
+| `results_v0.7.0.md` | Measured v0.7.0 results: PASS/FAIL per frozen claim, with numbers. **Arm WEAK 3/7 PASS (R2, R5, R7); arm STRONG 3/7 PASS (R2, R5, R7); R8 FAIL — the wall is deeper than the ratio too.** |
+| `results_ratio_raw.txt` | Raw console output of the v0.7.0 run. |
+| `results_ratio_data.json` | Full v0.7.0 tables: every condition and seed per arm (D, r, T, E, mean |Δ|, locked/antipode fractions, chase amplitude/period/dip lag, full Δ series) plus the ladder per arm. |
 | `PREREG_VERIFICATION_SUITE.md` | Frozen preregistration for the verification suite (2026-12-08): §7.2–§7.7 from the evaluation, as implemented in `verify_all.py`. 8 claims (7.2, 7.3a, 7.3b, 7.4-G, 7.4-D, 7.5, 7.6, 7.7) with frozen bars; includes a pre-run fix note (Fix F1, §7.2 Hebbian loop — the only code change). §7.1 belongs to PREREG_OPPOSING.md, not this document. |
 | `verify_all.py` | The verification suite (NumPy + matplotlib; run with `/usr/bin/python3.12`): implements §7.1–§7.7. Independent implementation (different RNG stream from `waves.py`), not a bit-for-bit replication. |
 | `results_verification_suite.md` | Measured verification-suite results: PASS/FAIL per frozen claim, with numbers. **3/8 PASS (7.2, 7.3a, 7.4-D).** Includes the §7.1 cross-check (stdlib `opposing.py` vs vectorized `exp_71` — different designs, only R₂ shared). |
@@ -230,6 +237,20 @@ entrainment, but not pattern-overlap D at the frozen level; see
     shared frame. Claims R1–R6 carry the v0.5.0 bars
     unchanged; R7 is new (the none control is neutral,
     |T| ≤ 0.20). No pilot was run for this version.
+13. **Exp 11 (v0.7.0, the ratio hypothesis)** — the
+    v0.6.0 wall test, continued: was the wall the
+    coupling/anchor ratio? At the same distinct anchors,
+    two arms each changing ONE thing relative to the
+    v0.6.0 baseline (ratio 5.0): arm WEAK with weaker
+    cross-couplings (κ_e = κ_h = 0.05, κ_p = 0.03,
+    ratio ~1.67) and arm STRONG with a stronger anchor
+    (κ_p = 0.10, κ_e = κ_h = 0.15, ratio 1.5). Claims
+    R1–R7 per arm with v0.6.0 bars unchanged, plus new
+    cross-arm headline R8 (at least one arm passes R6).
+    The ladder's lower rungs L0–L2 are frozen identical
+    across arms (κ_p = 0.03); only L3/L4 come from each
+    arm's own both-on run. No pilot was run for this
+    version.
 
 ## Running
 
@@ -248,6 +269,8 @@ python3 tests_preypred.py         # 8 tests (v0.5.0)
 python3 run_preypred.py           # full v0.5.0 suite, ~10 s; output to results_preypred_raw.txt
 python3 tests_anchors.py          # 9 tests (v0.6.0)
 python3 run_anchors.py            # full v0.6.0 suite, ~10 s; output to results_anchors_raw.txt
+python3 tests_ratio.py            # 12 tests (v0.7.0)
+python3 run_ratio.py              # full v0.7.0 suite, ~15 s; output to results_ratio_raw.txt
 ```
 
 Python ≥ 3.10, stdlib only. No numpy, no network, no files read
@@ -263,8 +286,9 @@ testable, 1 not testable), `results_replication10.md` for the
 measured v0.3.1 PASS/FAIL (4/8 testable, 0 not testable),
 `results_opposing.md` for the measured v0.4.0 PASS/FAIL (5/9),
 and `results_v0.5.0.md` for the measured v0.5.0 PASS/FAIL
-(2/6), and `results_v0.6.0.md` for the measured v0.6.0
-PASS/FAIL (3/7).
+(2/6), `results_v0.6.0.md` for the measured v0.6.0
+PASS/FAIL (3/7), and `results_v0.7.0.md` for the measured
+v0.7.0 PASS/FAIL (arm WEAK 3/7, arm STRONG 3/7, R8 FAIL).
 The v0.2.0 headline: no genuine single-merge event in the main
 conditions — the merge is gradual, in two stages (phase-locking
 first, coherence jump later), and the one genuine cross-level
@@ -325,8 +349,20 @@ collapses both rings to D ≈ 0.02 with r ≈ 0.36, the
 same churn to two decimals as v0.5.0, while the chase
 cycle weakens from 0.14 to 0.06. The shared pattern was
 not the wall; the wall is the cross-coupling dynamics
-at (0.15, 0.15), five times the anchor. The next test
-is the coupling/anchor ratio itself.
+at (0.15, 0.15), five times the anchor. The v0.7.0
+headline: bringing the ratio from 5.0 to ~1.5 from
+both sides did everything the geometry predicted in
+the single-arm cells — the compromise angle follows
+arctan(κ_cross/κ_p) to ~1–2° in both arms (58° vs
+73–77°), the clean pursuit cost halved, the none
+control stayed neutral — and the both-on run still
+collapses both rings to D ≈ 0.04–0.07, an order of
+magnitude short of the 0.50 bar, in BOTH arms, while
+the chase amplitude falls further (0.06 → 0.03–0.04).
+The wall is not the pattern and not the ratio: once
+both cross terms are on, the rings cannot hold a phase
+long enough to chase or flee from, at any ratio tried
+from 1.5 to 5.0.
 
 ## Licence
 

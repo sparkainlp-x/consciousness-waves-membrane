@@ -1,0 +1,92 @@
+consciousness-waves-membrane v0.7.0 (the ratio hypothesis) — toy simulation of geometry, NOT consciousness.
+Frozen prereg: prereg_v0.7.0.md (2026-12-09). Seeds {7, 21, 42}. Distinct anchors: prey 0, predator pi/2. v0.6.0 baseline ratio 5.0 (kappa 0.15 / kappa_p 0.03).
+  Arm WEAK: kappa_e = kappa_h = 0.05, kappa_p = 0.03 (ratio ~1.67).
+  Arm STRONG: kappa_e = kappa_h = 0.15, kappa_p = 0.10 (ratio 1.5).
+
+--- arm WEAK (WEAK — weaker cross-couplings) ---
+  --- seed 7 ---
+    exp_ratio done
+    exp_ladder_ratio done
+  --- seed 21 ---
+    exp_ratio done
+    exp_ladder_ratio done
+  --- seed 42 ---
+    exp_ratio done
+    exp_ladder_ratio done
+--- arm STRONG (STRONG — stronger anchor) ---
+  --- seed 7 ---
+    exp_ratio done
+    exp_ladder_ratio done
+  --- seed 21 ---
+    exp_ratio done
+    exp_ladder_ratio done
+  --- seed 42 ---
+    exp_ratio done
+    exp_ladder_ratio done
+
+========================================================================
+RATIO VERDICTS (frozen bars in prereg_v0.7.0.md)
+========================================================================
+--- arm WEAK: 3/7 claims PASS ---
+R1: FAIL
+  evasion sustains D_prey under pursuit (3-seed means): D_prey both=0.0513 vs pursuit-only=0.7830 (bar: both >= pursuit + 0.05); gap=-0.7318; per-seed D_prey both=[0.0026, 0.063, 0.0882], pursuit=[0.7993, 0.7611, 0.7887]
+R2: PASS
+  pursuit raises tracking T (3-seed means): T both=0.0142 vs evasion-only=-0.8482 (bar: both >= evasion + 0.1); gap=+0.8624; T none=-0.0887, T pursuit=0.8125 (diagnostics)
+R3: FAIL
+  chase cycle (3-seed mean autocorrelation peak of cos Delta): both amplitude=0.0317 (bar >= 0.3), none amplitude=0.0162 (bar < 0.1); per-seed both amplitudes=[0.052, 0.0216, 0.0215], periods=[244, 103, 156]; per-seed none amplitudes=[0.0, 0.0182, 0.0304], periods=[None, 172, 334]
+R4: FAIL
+  ladder D rises pro-rata with level (3-seed means): L0=0.7887, L1=0.9778, L2=0.7918, L3=0.0513, L4=0.0691; steps=[0.189, -0.186, -0.7405, 0.0178] (bar: each >= 0.02)
+R5: PASS
+  pursuit costs the predator's self-knowing (3-seed means): D_pred both=0.0691 vs evasion-only=0.7648 (bar: both <= evasion - 0.03); gap=-0.6957; D_pred pursuit=0.5046, none=0.7648 (diagnostics)
+R6: FAIL
+  no extinction (3-seed means, both on): D_prey=0.0513, D_pred=0.0691 (bar: both >= 0.5); per-seed D_prey both=[0.0026, 0.063, 0.0882], D_pred both=[0.0516, 0.0563, 0.0994]
+R7: PASS
+  neutral control (3-seed mean): T with no coupling = -0.0887 (bar: |T| <= 0.2); v0.5.0 shared pattern gave T(none) = 0.9445. Clean pursuit gain T(pursuit-only) - T(none) = +0.9011 (T pursuit-only = +0.8125); per-seed T none = [-0.1876, 0.1089, -0.1873]
+
+--- arm STRONG: 3/7 claims PASS ---
+R1: FAIL
+  evasion sustains D_prey under pursuit (3-seed means): D_prey both=0.0412 vs pursuit-only=0.8917 (bar: both >= pursuit + 0.05); gap=-0.8505; per-seed D_prey both=[0.043, 0.0477, 0.0328], pursuit=[0.8938, 0.8885, 0.8927]
+R2: PASS
+  pursuit raises tracking T (3-seed means): T both=-0.0207 vs evasion-only=-0.8297 (bar: both >= evasion + 0.1); gap=+0.8090; T none=-0.0238, T pursuit=0.8182 (diagnostics)
+R3: FAIL
+  chase cycle (3-seed mean autocorrelation peak of cos Delta): both amplitude=0.0391 (bar >= 0.3), none amplitude=0.0814 (bar < 0.1); per-seed both amplitudes=[0.031, 0.0747, 0.0117], periods=[83, 79, 63]; per-seed none amplitudes=[0.0046, 0.1092, 0.1304], periods=[58, 79, 107]
+R4: FAIL
+  ladder D rises pro-rata with level (3-seed means): L0=0.7887, L1=0.9778, L2=0.7918, L3=0.0412, L4=0.0468; steps=[0.189, -0.186, -0.7506, 0.0056] (bar: each >= 0.02)
+R5: PASS
+  pursuit costs the predator's self-knowing (3-seed means): D_pred both=0.0468 vs evasion-only=0.8898 (bar: both <= evasion - 0.03); gap=-0.8430; D_pred pursuit=0.5307, none=0.8898 (diagnostics)
+R6: FAIL
+  no extinction (3-seed means, both on): D_prey=0.0412, D_pred=0.0468 (bar: both >= 0.5); per-seed D_prey both=[0.043, 0.0477, 0.0328], D_pred both=[0.0504, 0.0371, 0.0529]
+R7: PASS
+  neutral control (3-seed mean): T with no coupling = -0.0238 (bar: |T| <= 0.2); v0.5.0 shared pattern gave T(none) = 0.9445. Clean pursuit gain T(pursuit-only) - T(none) = +0.8420 (T pursuit-only = +0.8182); per-seed T none = [-0.0474, 0.0327, -0.0568]
+
+R8: FAIL
+  ratio headline (cross-arm): at least one arm passes R6 (both D >= 0.50 in the both-on run). WEAK R6 = False (D_prey=0.0513, D_pred=0.0691); STRONG R6 = False (D_prey=0.0412, D_pred=0.0468). Neither arm passes R6 — the wall is deeper than the ratio too.
+
+Per-seed table (both-on, per arm):
+  weak seed 7: D_prey=0.0026, D_pred=0.0516, T=-0.0520, E=1.0520, chase_amp=0.0520, period=244
+  weak seed 21: D_prey=0.0630, D_pred=0.0563, T=0.0454, E=0.9546, chase_amp=0.0216, period=103
+  weak seed 42: D_prey=0.0882, D_pred=0.0994, T=0.0492, E=0.9508, chase_amp=0.0215, period=156
+  strong seed 7: D_prey=0.0430, D_pred=0.0504, T=-0.0471, E=1.0471, chase_amp=0.0310, period=83
+  strong seed 21: D_prey=0.0477, D_pred=0.0371, T=0.0050, E=0.9950, chase_amp=0.0747, period=79
+  strong seed 42: D_prey=0.0328, D_pred=0.0529, T=-0.0200, E=1.0200, chase_amp=0.0117, period=63
+Per-seed ladder (per arm):
+  weak seed 7: L0=0.7878, L1=0.9811, L2=0.7920, L3=0.0026, L4=0.0516
+  weak seed 21: L0=0.7477, L1=0.9727, L2=0.7876, L3=0.0630, L4=0.0563
+  weak seed 42: L0=0.8307, L1=0.9794, L2=0.7958, L3=0.0882, L4=0.0994
+  strong seed 7: L0=0.7878, L1=0.9811, L2=0.7920, L3=0.0430, L4=0.0504
+  strong seed 21: L0=0.7477, L1=0.9727, L2=0.7876, L3=0.0477, L4=0.0371
+  strong seed 42: L0=0.8307, L1=0.9794, L2=0.7958, L3=0.0328, L4=0.0529
+
+Per-arm diagnostics vs v0.6.0 (3-seed means):
+  [weak] D_prey loss (pursuit-only minus both-on) = 0.7318 (v0.6.0: 0.7646)
+  [weak] Clean pursuit cost D_pred(pursuit) - D_pred(none) = -0.2602 (v0.6.0: -0.5346)
+  [weak] Clean pursuit gain T(pursuit) - T(none) = +0.9011 (v0.6.0: +1.0583)
+  [weak] T(none) = -0.0887 (v0.6.0: -0.0887)
+  [weak] Single-arm compromise angles: evasion D_prey 0.5237 -> 58.4 deg from target (v0.6.0: 0.2920 -> 73 deg); pursuit D_pred 0.5046 -> 59.7 deg from target (v0.6.0: 0.2302 -> 77 deg)
+  [strong] D_prey loss (pursuit-only minus both-on) = 0.8505 (v0.6.0: 0.7646)
+  [strong] Clean pursuit cost D_pred(pursuit) - D_pred(none) = -0.3590 (v0.6.0: -0.5346)
+  [strong] Clean pursuit gain T(pursuit) - T(none) = +0.8420 (v0.6.0: +1.0583)
+  [strong] T(none) = -0.0238 (v0.6.0: -0.0887)
+  [strong] Single-arm compromise angles: evasion D_prey 0.5340 -> 57.7 deg from target (v0.6.0: 0.2920 -> 73 deg); pursuit D_pred 0.5307 -> 57.9 deg from target (v0.6.0: 0.2302 -> 77 deg)
+END
+data also written to results_ratio_data.json
